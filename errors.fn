@@ -1,0 +1,14 @@
+// program with errors: all of them are reported in one run
+function f(int x, bool b) returns int r
+{
+  r = y + 1;
+  int c = true;
+  int c = 2;
+  if (x) { r = 0; }
+  r = g(1, 2);
+  var v = 1;
+  v = b;
+  var w;
+}
+
+function g(int p) returns int r { r = p; }

@@ -1,0 +1,21 @@
+// well-typed program: every expression gets a type
+function sum(int[] a) returns int s
+  ensures s >= 0 || length(a) > 0
+{
+  var i = 0;
+  s = 0;
+  while (i < length(a)) invariant i >= 0 && i <= length(a) {
+    s = s + a[i];
+    i = i + 1;
+  }
+}
+
+function main(int n) returns bool ok
+  requires n > 0
+{
+  int[] a;
+  var done;
+  a[0] = n;
+  done = sum(a) == n;
+  ok = done;
+}

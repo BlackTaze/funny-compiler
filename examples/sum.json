@@ -1,0 +1,632 @@
+{
+  "after": {
+    "analysis": {
+      "main": {
+        "cfg": {
+          "B0": [
+            "B1"
+          ],
+          "B1": [
+            "B2",
+            "B3"
+          ],
+          "B2": [
+            "B4",
+            "B5"
+          ],
+          "B3": [],
+          "B4": [
+            "B6"
+          ],
+          "B5": [
+            "B6"
+          ],
+          "B6": [
+            "B1"
+          ]
+        },
+        "colors": {
+          "t10": 0,
+          "t11": 0,
+          "t12": 0,
+          "t5": 0,
+          "t6": 0,
+          "t7": 0,
+          "t8": 0,
+          "t9": 0
+        },
+        "conflicts": {
+          "t10": [],
+          "t11": [],
+          "t12": [],
+          "t5": [],
+          "t6": [],
+          "t7": [],
+          "t8": [],
+          "t9": []
+        },
+        "metrics": {
+          "colors": 1,
+          "instructions": 20,
+          "temporaries": 8
+        }
+      },
+      "twice": {
+        "cfg": {
+          "B0": []
+        },
+        "colors": {
+          "t2": 0
+        },
+        "conflicts": {
+          "t2": []
+        },
+        "metrics": {
+          "colors": 1,
+          "instructions": 3,
+          "temporaries": 1
+        }
+      }
+    },
+    "functions": {
+      "main": {
+        "blocks": {
+          "B0": [
+            {
+              "args": [
+                0
+              ],
+              "dst": "v4",
+              "op": "mov"
+            },
+            {
+              "args": [
+                0
+              ],
+              "dst": "v1",
+              "op": "mov"
+            },
+            {
+              "args": [],
+              "op": "jmp",
+              "targets": [
+                "B1"
+              ]
+            }
+          ],
+          "B1": [
+            {
+              "args": [
+                "v4",
+                "v0"
+              ],
+              "dst": "t5",
+              "op": "<"
+            },
+            {
+              "args": [
+                "t5"
+              ],
+              "op": "br",
+              "targets": [
+                "B2",
+                "B3"
+              ]
+            }
+          ],
+          "B2": [
+            {
+              "args": [
+                "v4",
+                2
+              ],
+              "dst": "t7",
+              "op": "%"
+            },
+            {
+              "args": [
+                "t7",
+                0
+              ],
+              "dst": "t6",
+              "op": "=="
+            },
+            {
+              "args": [
+                "t6"
+              ],
+              "op": "br",
+              "targets": [
+                "B4",
+                "B5"
+              ]
+            }
+          ],
+          "B3": [
+            {
+              "args": [
+                "v1"
+              ],
+              "op": "ret"
+            }
+          ],
+          "B4": [
+            {
+              "args": [
+                "v4"
+              ],
+              "dst": "t10",
+              "op": "mov"
+            },
+            {
+              "args": [
+                "t10"
+              ],
+              "callee": "twice",
+              "dst": "t9",
+              "op": "call"
+            },
+            {
+              "args": [
+                "v1",
+                "t9"
+              ],
+              "dst": "t8",
+              "op": "+"
+            },
+            {
+              "args": [
+                "t8"
+              ],
+              "dst": "v1",
+              "op": "mov"
+            },
+            {
+              "args": [],
+              "op": "jmp",
+              "targets": [
+                "B6"
+              ]
+            }
+          ],
+          "B5": [
+            {
+              "args": [
+                "v1",
+                1
+              ],
+              "dst": "t11",
+              "op": "+"
+            },
+            {
+              "args": [
+                "t11"
+              ],
+              "dst": "v1",
+              "op": "mov"
+            },
+            {
+              "args": [],
+              "op": "jmp",
+              "targets": [
+                "B6"
+              ]
+            }
+          ],
+          "B6": [
+            {
+              "args": [
+                "v4",
+                1
+              ],
+              "dst": "t12",
+              "op": "+"
+            },
+            {
+              "args": [
+                "t12"
+              ],
+              "dst": "v4",
+              "op": "mov"
+            },
+            {
+              "args": [],
+              "op": "jmp",
+              "targets": [
+                "B1"
+              ]
+            }
+          ]
+        },
+        "entry": "B0",
+        "params": [
+          "v0"
+        ],
+        "result_type": "int",
+        "types": {
+          "t10": "int",
+          "t11": "int",
+          "t12": "int",
+          "t2": "int",
+          "t5": "bool",
+          "t6": "bool",
+          "t7": "int",
+          "t8": "int",
+          "t9": "int",
+          "v0": "int",
+          "v1": "int",
+          "v3": "int",
+          "v4": "int"
+        }
+      },
+      "twice": {
+        "blocks": {
+          "B0": [
+            {
+              "args": [
+                "v0",
+                2
+              ],
+              "dst": "t2",
+              "op": "*"
+            },
+            {
+              "args": [
+                "t2"
+              ],
+              "dst": "v1",
+              "op": "mov"
+            },
+            {
+              "args": [
+                "v1"
+              ],
+              "op": "ret"
+            }
+          ]
+        },
+        "entry": "B0",
+        "params": [
+          "v0"
+        ],
+        "result_type": "int",
+        "types": {
+          "t2": "int",
+          "v0": "int",
+          "v1": "int"
+        }
+      }
+    }
+  },
+  "before": {
+    "analysis": {
+      "main": {
+        "cfg": {
+          "B0": [
+            "B1"
+          ],
+          "B1": [
+            "B2",
+            "B3"
+          ],
+          "B2": [
+            "B4",
+            "B5"
+          ],
+          "B3": [],
+          "B4": [
+            "B6"
+          ],
+          "B5": [
+            "B6"
+          ],
+          "B6": [
+            "B1"
+          ]
+        },
+        "colors": {
+          "t10": 0,
+          "t11": 0,
+          "t12": 0,
+          "t2": 0,
+          "t5": 0,
+          "t6": 0,
+          "t7": 0,
+          "t8": 0,
+          "t9": 0
+        },
+        "conflicts": {
+          "t10": [],
+          "t11": [],
+          "t12": [],
+          "t2": [],
+          "t5": [],
+          "t6": [],
+          "t7": [],
+          "t8": [],
+          "t9": []
+        },
+        "metrics": {
+          "colors": 1,
+          "instructions": 23,
+          "temporaries": 9
+        }
+      },
+      "twice": {
+        "cfg": {
+          "B0": []
+        },
+        "colors": {
+          "t2": 0
+        },
+        "conflicts": {
+          "t2": []
+        },
+        "metrics": {
+          "colors": 1,
+          "instructions": 4,
+          "temporaries": 1
+        }
+      }
+    },
+    "functions": {
+      "main": {
+        "blocks": {
+          "B0": [
+            {
+              "args": [
+                0
+              ],
+              "dst": "v1",
+              "op": "mov"
+            },
+            {
+              "args": [
+                20,
+                22
+              ],
+              "dst": "t2",
+              "op": "+"
+            },
+            {
+              "args": [
+                "t2"
+              ],
+              "dst": "v3",
+              "op": "mov"
+            },
+            {
+              "args": [
+                0
+              ],
+              "dst": "v4",
+              "op": "mov"
+            },
+            {
+              "args": [
+                0
+              ],
+              "dst": "v1",
+              "op": "mov"
+            },
+            {
+              "args": [],
+              "op": "jmp",
+              "targets": [
+                "B1"
+              ]
+            }
+          ],
+          "B1": [
+            {
+              "args": [
+                "v4",
+                "v0"
+              ],
+              "dst": "t5",
+              "op": "<"
+            },
+            {
+              "args": [
+                "t5"
+              ],
+              "op": "br",
+              "targets": [
+                "B2",
+                "B3"
+              ]
+            }
+          ],
+          "B2": [
+            {
+              "args": [
+                "v4",
+                2
+              ],
+              "dst": "t7",
+              "op": "%"
+            },
+            {
+              "args": [
+                "t7",
+                0
+              ],
+              "dst": "t6",
+              "op": "=="
+            },
+            {
+              "args": [
+                "t6"
+              ],
+              "op": "br",
+              "targets": [
+                "B4",
+                "B5"
+              ]
+            }
+          ],
+          "B3": [
+            {
+              "args": [
+                "v1"
+              ],
+              "op": "ret"
+            }
+          ],
+          "B4": [
+            {
+              "args": [
+                "v4",
+                0
+              ],
+              "dst": "t10",
+              "op": "+"
+            },
+            {
+              "args": [
+                "t10"
+              ],
+              "callee": "twice",
+              "dst": "t9",
+              "op": "call"
+            },
+            {
+              "args": [
+                "v1",
+                "t9"
+              ],
+              "dst": "t8",
+              "op": "+"
+            },
+            {
+              "args": [
+                "t8"
+              ],
+              "dst": "v1",
+              "op": "mov"
+            },
+            {
+              "args": [],
+              "op": "jmp",
+              "targets": [
+                "B6"
+              ]
+            }
+          ],
+          "B5": [
+            {
+              "args": [
+                "v1",
+                1
+              ],
+              "dst": "t11",
+              "op": "+"
+            },
+            {
+              "args": [
+                "t11"
+              ],
+              "dst": "v1",
+              "op": "mov"
+            },
+            {
+              "args": [],
+              "op": "jmp",
+              "targets": [
+                "B6"
+              ]
+            }
+          ],
+          "B6": [
+            {
+              "args": [
+                "v4",
+                1
+              ],
+              "dst": "t12",
+              "op": "+"
+            },
+            {
+              "args": [
+                "t12"
+              ],
+              "dst": "v4",
+              "op": "mov"
+            },
+            {
+              "args": [],
+              "op": "jmp",
+              "targets": [
+                "B1"
+              ]
+            }
+          ]
+        },
+        "entry": "B0",
+        "params": [
+          "v0"
+        ],
+        "result_type": "int",
+        "types": {
+          "t10": "int",
+          "t11": "int",
+          "t12": "int",
+          "t2": "int",
+          "t5": "bool",
+          "t6": "bool",
+          "t7": "int",
+          "t8": "int",
+          "t9": "int",
+          "v0": "int",
+          "v1": "int",
+          "v3": "int",
+          "v4": "int"
+        }
+      },
+      "twice": {
+        "blocks": {
+          "B0": [
+            {
+              "args": [
+                0
+              ],
+              "dst": "v1",
+              "op": "mov"
+            },
+            {
+              "args": [
+                "v0",
+                2
+              ],
+              "dst": "t2",
+              "op": "*"
+            },
+            {
+              "args": [
+                "t2"
+              ],
+              "dst": "v1",
+              "op": "mov"
+            },
+            {
+              "args": [
+                "v1"
+              ],
+              "op": "ret"
+            }
+          ]
+        },
+        "entry": "B0",
+        "params": [
+          "v0"
+        ],
+        "result_type": "int",
+        "types": {
+          "t2": "int",
+          "v0": "int",
+          "v1": "int"
+        }
+      }
+    }
+  }
+}
