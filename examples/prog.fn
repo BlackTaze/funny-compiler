@@ -1,0 +1,1 @@
+function f(int x) returns int r { r = x + 1; }
